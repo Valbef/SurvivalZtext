@@ -1,5 +1,5 @@
-# SurvivalZtext
-Esto es un prototipo de videojuego de supervivencia zombie creado en Python, para terminal, es completamente jugable pero no está terminado. (Aproximadamente al 25% de el proyecto final en mente)
+# SurvivalZtext 1.1.0
+Esto es un videojuego de supervivencia zombie creado en Python, para terminal, es completamente jugable pero no está terminado. (Aproximadamente al 30% de el proyecto final en mente, se suben actualizaciones mensualmente)
 
 
 Funciona en Windows, Linux y Termux
@@ -14,23 +14,23 @@ Instalacion en Linux y Termux:
 
 descargar:
 
- git clone https://github.com/Valbef/SurvivalZtext.git
+ git clone https://github.com/Valbef/SurvivalZtext/SurvivalZtext.git
 
 
 Abrir:
 
-cd SurvivalZtext/SurvivalZtext
+cd SurvivalZtext
 
 python3 main.py
 
 
 -Actualizar:
 
-cd SurvivalZtext/SurvivalZtext
+cd SurvivalZtext
 
 git pull
 
----Instalacion en Windows:
+---Instalacion en Windows: (Recomendada)
 
 1. Descarga solo el archivo EXE, ponlo dentro de una carpeta y haz doble click,
 
@@ -42,7 +42,7 @@ git pull
 
 
 
-SEGUNDA OPCION PARA WINDOWS (RECOMENDADA)
+SEGUNDA OPCION PARA WINDOWS
 
 
 Descarga Python desde la página oficial:
