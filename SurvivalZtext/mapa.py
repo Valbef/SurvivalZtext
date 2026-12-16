@@ -3,16 +3,13 @@ from localizacion import Localizacion
 
 class Mapa:
 
-
     def __init__(self):
 
         self.lugares = {}
-
         self.crear_mapa()
 
 
     def crear_mapa(self):
-
 
         nombres = [
 
@@ -39,14 +36,12 @@ class Mapa:
 
         ]
 
-
         for nombre in nombres:
 
             self.lugares[nombre] = Localizacion(
                 nombre,
                 f"Zona: {nombre}"
             )
-
 
         conexiones = [
 
@@ -83,12 +78,10 @@ class Mapa:
 
         ]
 
-
         for a,b in conexiones:
 
             self.lugares[a].conectar(b)
             self.lugares[b].conectar(a)
-
 
 
     def obtener(self,nombre):

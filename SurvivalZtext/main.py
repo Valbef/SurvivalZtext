@@ -1,5 +1,6 @@
 import os
 import sys
+#((activar colorama para copilar el .exe))
 #import colorama
 #colorama.just_fix_windows_console()
 os.environ["PYTHONIOENCODING"] = "utf-8"

@@ -65,6 +65,18 @@ RECETAS = {
         "tipo": "refugio"
     },
 
+    "Rifle de caza": {
+        "materiales": {
+            "Metal": 3,
+            "Piezas de metal": 4,
+            "Tuberia": 2,
+            "Muelle": 3,
+            "Tornillo": 8,
+            "Madera": 3
+        },
+        "tipo": "refugio"
+    },
+
     # =========================
     # UTILIDADES
     # =========================
@@ -84,25 +96,9 @@ RECETAS = {
         },
         "tipo": "cualquier_lugar"
     },
-
     # =========================
-    # SUPERVIVENCIA
+    # ARMAS
     # =========================
-
-    "Hoguera": {
-        "materiales": {
-            "Madera": 3,
-            "Caja de cerillas": 1
-        },
-        "tipo": "especial"
-    },
-
-    "Botiquín": {
-        "materiales": {
-            "Hierbas": 4
-        },
-        "tipo": "cualquier_lugar"
-    },
 
     "Lanza": {
         "materiales": {
@@ -120,6 +116,24 @@ RECETAS = {
             "Metal": 3,
             "Tuberia": 1,
             "Tornillo": 3
+        },
+        "tipo": "cualquier_lugar"
+    },
+    # =========================
+    # SUPERVIVENCIA
+    # =========================
+
+    "Hoguera": {
+        "materiales": {
+            "Madera": 3,
+            "Caja de cerillas": 1
+        },
+        "tipo": "especial"
+    },
+
+    "Botiquín": {
+        "materiales": {
+            "Hierbas": 4
         },
         "tipo": "cualquier_lugar"
     },

@@ -91,6 +91,7 @@ class Juego:
 {WHITE}============================{RESET}
        {RED}Llámalo juego...{RESET}
 {WHITE}============================{RESET}
+{RED}By:Valbef            v1.1.0{RESET}
 
 1. Nueva partida
 2. Cargar partida

@@ -17,7 +17,8 @@ class Objeto:
             cantidad=1,
             usos=None,
             reparable=False,
-            accion_principal="Usar"
+            accion_principal="Usar",
+            objeto_unico=None
     ):
 
         self.nombre = nombre
@@ -28,6 +29,7 @@ class Objeto:
         self.reparable = reparable
         self.apilable = apilable
         self.accion_principal = accion_principal
+        self.objeto_unico = objeto_unico
 
 
         self.efecto = efecto
@@ -188,6 +190,7 @@ class Objeto:
             "usos": self.usos,
             "usos_restantes": self.usos_restantes,
             "reparable": self.reparable,
-            "accion_principal": self.accion_principal
+            "accion_principal": self.accion_principal,
+            "objeto_unico": self.objeto_unico
 
         }

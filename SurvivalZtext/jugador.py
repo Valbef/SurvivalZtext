@@ -43,6 +43,7 @@ class Jugador:
         self.hoguera = None
 
         self.companeros=[]
+        self.notas_recogidas = set()
 
     def comprobar_nivel(self):
 
@@ -408,7 +409,9 @@ class Jugador:
                     for objeto in self.almacen
                 ],
 
-            "companeros": self.companeros
+            "companeros": self.companeros,
+
+            "notas_recogidas": list(self.notas_recogidas),
 
         }
 
@@ -641,6 +644,9 @@ class Jugador:
         self.companeros = datos.get(
             "companeros",
             []
+        )
+        self.notas_recogidas = set(
+            datos.get("notas_recogidas", [])
         )
 
     def arma_de_fuego(self):

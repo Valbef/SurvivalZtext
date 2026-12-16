@@ -411,6 +411,21 @@ def escuchar_radio(jugador):
 
     return True
 
+def crear_lector_nota(titulo, contenido):
+
+    def leer_nota(jugador):
+
+        print("\n" + "=" * 45)
+        write(f"📜 {titulo}")
+        print("=" * 45)
+
+        writefast(contenido)
+
+        print("\n" + "=" * 45)
+
+        input("\nPulsa ENTER para continuar...")
+
+    return leer_nota
 
 
 def consultar_mapa(jugador):
@@ -788,6 +803,22 @@ def lista_objetos():
                 atasco=15,
                 accion_principal="Equipar"
             ),
+        "Rifle de caza":
+
+            Objeto(
+                nombre="Rifle de caza",
+                tipo="arma",
+                tipo_arma="fuego",
+                peso=3.5,
+                descripcion="Un rifle de caza bien construido.",
+                daño=52,
+                reparable=True,
+                apilable=False,
+                durabilidad=90,
+                desgaste=20,
+                atasco=10,
+                accion_principal="Equipar"
+            ),
 
 
 
@@ -1122,5 +1153,651 @@ def lista_objetos():
                 desgaste=7,
                 reparable=False,
                 accion_principal="Consultar"
-            )
+            ),
+
+        # -------------------------
+        # NOTAS DE HISTORIA
+        # -------------------------
+
+        # -------------------------
+        # Bosque
+        # -------------------------
+
+        "Nota del bosque 1":
+
+            Objeto(
+                nombre="Nota del bosque 1",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota encontrada en el bosque.",
+                efecto=crear_lector_nota(
+                    "DIARIO DE UN SUPERVIVIENTE",
+                    """
+Pretendía alejarme de la ciudad
+pero este bosque no hay muchas opciones,
+pronto me quedaré sin comida.
+
+Quizás haya algo util en la ciudad,
+no puedo seguir aqui.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+
+        "Nota del bosque 2":
+
+            Objeto(
+                nombre="Nota del bosque 2",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota encontrada en el bosque.",
+                efecto=crear_lector_nota(
+                    "DIARIO DE UN SUPERVIVIENTE",
+                    """
+Todo el tiempo se escuchan ruidos estraños...
+
+He conseguido cazar un jabalí para alimentarme
+pero sin cerillas no hay forma de encender 
+una hoguera para cocinar la carne,
+será mejor ir a la ciudad,
+allí intentaré hacer fuego.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Cabaña
+        # -------------------------
+
+        "Nota de la cabaña 1":
+
+            Objeto(
+                nombre="Nota de la cabaña 1",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota encontrada en una cabaña.",
+                efecto=crear_lector_nota(
+                    "DIARIO DE UN SUPERVIVIENTE",
+                    """
+Llevamos varios días encerrados.
+
+Los suministros empiezan a escasear
+y cada vez escuchamos más ruidos fuera.
+
+Ayer vi algo caminando entre los árboles.
+No parecía una persona...
+
+Tenemos que encontrar otro refugio.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+
+        "Nota de la cabaña 2":
+
+            Objeto(
+                nombre="Nota de la cabaña 2",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota encontrada en una cabaña.",
+                efecto=crear_lector_nota(
+                    "DIARIO DE UN SUPERVIVIENTE",
+                    """
+No podemos aguantar mas tiempo aquí.
+Ya no nos quedan suministros y
+mi hija ha empezado a enfermar.
+
+He encontrado algunas hierbas medicinales
+en el bosque, pero sera mejor ir al hospital.
+
+Tenemos que encontrar otro refugio pronto.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Gasolinera
+        # -------------------------
+        "Nota de la gasolinera":
+
+            Objeto(
+                nombre="Nota de la gasolinera",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota encontrada en la gasolinera.",
+                efecto=crear_lector_nota(
+                    "DIARIO DE UN SUPERVIVIENTE",
+                    """
+Hemos conseguido llegar hasta aquí.
+Ya no hay electricidad ni agua,
+las bombas de combustible no funcionan.
+
+No se con cuantos locos nos hemos 
+encontrado que intentaron arrebatarnos
+lo poco que teníamos.
+
+Estamos vivos de milagro,
+será mejor conseguir mas munición.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+
+        # -------------------------
+        # Taller mecanico
+        # -------------------------
+        "Nota del taller":
+
+            Objeto(
+                nombre="Nota del taller",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota encontrada en un taller mecanico.",
+                efecto=crear_lector_nota(
+                    "DIARIO DE UN SUPERVIVIENTE",
+                    """
+He encontrado algunas herramientas,
+han sido útiles para reparar mis armas
+que ya estaban bastante dañadas.
+
+No se que haria sin mi pistola...
+quizás pueda construir algo util
+con las piezas que hay por aquí.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Centro de ciudad
+        # -------------------------
+        "Nota centro de ciudad":
+
+            Objeto(
+                nombre="Nota centro de ciudad",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota encontrada en el centro de la ciudad.",
+                efecto=crear_lector_nota(
+                    "DIARIO DE UN SUPERVIVIENTE",
+                    """
+Aquí queda poco que saquear,
+tengo la morál por los suelos...
+será mejor que encuentre pronto
+alguna caja de cigarrillos
+y algo para hacer fuego.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Bar
+        # -------------------------
+        "Nota del bar":
+
+            Objeto(
+                nombre="Nota del bar",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota encontrada en el bar.",
+                efecto=crear_lector_nota(
+                    "DIARIO DE UN SUPERVIVIENTE",
+                    """
+El alcohol me está sirviendo de poco,
+será mejor que busque algo para comer.
+
+Todavía quedaban cigarrillos en la
+maquina de tabaco, ha sido tener suerte.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Iglesia
+        # -------------------------
+        "Nota iglesia":
+
+            Objeto(
+                nombre="Nota iglesia",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota encontrada en la iglesia.",
+                efecto=crear_lector_nota(
+                    "DIARIO DE UN SUPERVIVIENTE",
+                    """
+Todavía no tengo claro que hago aquí,
+lo que si tengo claro es que Dios
+esta conmigo, de otra forma no seguiria
+con vida, el camino no ha sido facil.
+
+Sea como sea...
+le doy gracias por seguir con vida,
+otros compañeros no han tenido
+tanta suerte...
+Espero que descansen en paz.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Comisaria
+        # -------------------------
+        "Informe policial 1":
+
+            Objeto(
+                nombre="Informe policial 1",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Un informe policial abandonado.",
+                efecto=crear_lector_nota(
+                    "INFORME POLICIAL",
+                    """
+Último comunicado.
+
+La situación en la ciudad está fuera de control.
+
+Las unidades disponibles deben abandonar
+sus posiciones y dirigirse al punto de evacuación.
+
+No sabemos cuánto tiempo podremos mantener
+las comunicaciones.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Hospital
+        # -------------------------
+
+        "Nota del hospital 1":
+
+            Objeto(
+                nombre="Nota del hospital 1",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota escrita con prisas.",
+                efecto=crear_lector_nota(
+                    "NOTA HOSPITAL",
+                    """
+Algo aquí no está bien,
+ayer vi salir corriendo a el equipo
+de medicos del laboratorio,
+al parecer estaban probando algunos
+medicamentos en un paciente
+en estado critico.
+
+Supongo que salió muy mal aquello,
+saltaron las alarmas y se activó 
+el cierre de seguridad de la sala.
+
+Nadie ha dado ninguna explicación,
+según dice el quipo:
+
+SOLO HA SIDO UN PEQUEÑO INCIDENTE.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+
+        "Informe del hospital 1":
+
+            Objeto(
+                nombre="Informe del hospital 1",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Un informe médico deteriorado.",
+                efecto=crear_lector_nota(
+                    "INFORME MÉDICO",
+                    """
+Paciente número 033.
+
+El paciente ha llegado con fiebre,
+mareos y vomitos continuos.
+
+No responde al tratamiento.
+
+Se recomienda mantenerlo
+bajo supervision constante.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+
+        "Informe del hospital 2":
+
+            Objeto(
+                nombre="Informe del hospital 2",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Un informe médico deteriorado.",
+                efecto=crear_lector_nota(
+                    "INFORME MÉDICO",
+                    """
+Paciente número 034.
+
+Los síntomas han empeorado rápidamente.
+
+El paciente presenta agresividad extrema,
+pérdida de memoria y ausencia de respuesta
+a estímulos externos.
+
+Se recomienda aislamiento inmediato.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+
+        # -------------------------
+        # Laboratorio
+        # -------------------------
+        "Informe del laboratorio 1":
+
+            Objeto(
+                nombre="Informe del laboratorio 1",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Un informe médico deteriorado.",
+                efecto=crear_lector_nota(
+                    "INFORME LABORATORIO",
+                    """
+Paciente número 035.
+
+El paciente presenta agresividad extrema,
+pérdida de memoria y las medidas de seguridad 
+no están sirviendo para contenerlo,
+no sabemos cuanto tiempo podremos mantenerlo
+bajo control, su fuerza ya no es humana.
+
+Se recomienda eliminarlo de inmediato.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Centro comercial
+        # -------------------------
+        "Nota del centro comercial 1":
+
+            Objeto(
+                nombre="Nota del centro comercial 1",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota escrita con prisa.",
+                efecto=crear_lector_nota(
+                    "NOTA URGENTE",
+                    """
+No sabemos que está pasando,
+la gente está saliendo corriendo
+mientras hay otras personas 
+que les están atacando sin motivos.
+Algunos están incluso mordiendo! 
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Escuela
+        # -------------------------
+        "Nota de la escuela 1":
+
+            Objeto(
+                nombre="Nota de la escuela 1",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota encontrada en la escuela.",
+                efecto=crear_lector_nota(
+                    "Nota de los Profesores",
+                    """
+Están avisando por megafonía
+que todo el mundo vuelva a sus casas
+y que no salgan hasta nueva orden.
+No sabemos que hacer con los niños,
+los padres de algunos no responden
+ni a las llamadas ni a los mensajes.
+Los profesores no tenemos muy claro
+qué debemos hacer. 
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Supermercado
+        # -------------------------
+        "Nota del supermercado":
+
+            Objeto(
+                nombre="Nota del supermercado",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota encontrada en el supermercado.",
+                efecto=crear_lector_nota(
+                    "Nota de el encargado",
+                    """
+La gente ha entrado a saquear,
+se han llevado todo lo que ha podido
+y los guardias no han podido hacer nada.
+
+Tenemos que cerrar e irnos a casa,
+las autoridades han avisado de que
+nos quedemos en casa hasta nueva orden.
+
+No se que estará ocurriendo pero parece grave. 
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Estacion de bomberos
+        # -------------------------
+        "Nota de la estación de bomberos":
+
+            Objeto(
+                nombre="Nota de la estación de bomberos",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota encontrada en la estación de bomberos.",
+                efecto=crear_lector_nota(
+                    "Nota de el jefe de bomberos",
+                    """
+Me han ordenado las autoridades
+que envie a mis hombres a casa
+hasta nueva orden,
+esto no es normal, si hay una emergencia
+deberíamos de estar apunto...
+
+Parece que hay algo muy extraño,
+no tiene ningún sentido una orden asi.
+Dejaré algo preparado por si acaso...
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Camping
+        # -------------------------
+        "Nota del camping":
+
+            Objeto(
+                nombre="Nota del camping",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota encontrada en el camping.",
+                efecto=crear_lector_nota(
+                    "Nota de un turista",
+                    """
+Nos están echando de aquí.
+No entiendo nada,
+quieren cerrar el camping,
+pero los hoteles también están cerrando.
+
+Los aeropuertos han cancelado
+todos los vuelos...
+
+Lo mas sensato será acampar en las montañas.
+
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Torre de radio
+        # -------------------------
+        "Nota de la torre de radio":
+
+            Objeto(
+                nombre="Nota de la torre de radio",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota ensangrentada encontrada en la torre.",
+                efecto=crear_lector_nota(
+                    "Nota de un superviviente",
+                    """
+Maldita sea! 
+Casi todo el grupo ha caido por el camino,
+los que quedamos estamos hambrientos...
+
+Apenas se pueden encontrar suministros,
+nos queda poca agua, comer algo es un lujo,
+hay quien ha muerto de sed, 
+otros se han vuelto completamente locos...
+A mi unos cigarrillos consiguen 
+mantenerme cuerdo, pero siempre se terminan.
+
+He visto a gente atacar a otros
+por intentar robarles algo de comida,
+gente comiendo carne de los infectados 
+y morir intentando simplemente alimentarse.
+
+No se a donde iremos, esto parece
+una continua huida.
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Desguace
+        # -------------------------
+        "Nota del desguace":
+
+            Objeto(
+                nombre="Nota del desguace",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota encontrada en el desguace.",
+                efecto=crear_lector_nota(
+                    "Nota de un superviviente",
+                    """
+Todos los sitios son peligrosos,
+saqueadores, vagabundos, infectados,
+animales agresivos...
+
+No existe un lugar seguro.
+
+Mi pistola se rompió,
+no pude repararla a tiempo.
+
+Por suerte aquí hay algunas piezas
+que puedo aprovechar,
+solo necesito un lugar seguro
+donde poder construir con tranquilidad.
+Lo poco que puedo asegurar
+es que es imposible enfrentarse
+a los infectados sin armas...
+
+La ultima vez que intenté defenderme
+estando desarmado salí vivo de milagro,
+no vuelvo a jugarme la vida así,
+dar un paso en falso puede suponer
+el fin de mi historia.
+
+Me aseguraré de tener siempre algo apunto,
+no hay otra opción viable.
+
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Montaña
+        # -------------------------
+        "Nota de la montaña":
+
+            Objeto(
+                nombre="Nota de la montaña",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota tirada en la montaña.",
+                efecto=crear_lector_nota(
+                    "Nota de un turista",
+                    """
+Creíamos que podríamos estar aquí,
+pero es imposible dormir por la noche.
+
+Aquí no hay nada para comer,
+estamos hambrientos!
+
+Cuando se cruza un animal en mi camino
+lo mato antes de que escape,
+no hay muchas opciones para sobrevivir...
+Comería cualquier carne
+que no estuviera infectada,
+con una hoguera puedo preparar 
+casi cualquier cosa.
+
+He visto una cueva aquí cerca,
+quizás sea un buen refugio
+
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+        # -------------------------
+        # Cueva montaña
+        # -------------------------
+        "Nota de la cueva":
+
+            Objeto(
+                nombre="Nota de la cueva",
+                tipo="historia",
+                peso=0.01,
+                descripcion="Una nota temblorosa tirada en la cueva.",
+                efecto=crear_lector_nota(
+                    "Nota de un turista",
+                    """
+Este parecía un buen lugar,
+NUNCA ESTUVE TAN EQUIVOCADO!
+
+TENEMOS QUE IRNOS DE AQUÍ!
+
+Si alguien encuentra esta nota...
+
+HUYE DE AQUI AHORA MISMO!!
+
+                    """
+                ),
+                apilable=False,
+                accion_principal="Leer"
+            ),
+
     }

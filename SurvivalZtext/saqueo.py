@@ -172,6 +172,67 @@ TABLAS_BOTIN = {
 
 }
 
+# =====================================
+# NOTAS DE HISTORIA
+# =====================================
+
+NOTAS_SAQUEO = {
+
+    "Bosque": [
+        ("Nota del bosque 1", 5),
+        ("Nota del bosque 2", 2)
+    ],
+    "Cabaña": [
+        ("Nota de la cabaña 1", 5),
+        ("Nota de la cabaña 2", 3)
+    ],
+    "Gasolinera": [
+        ("Nota de la gasolinera", 8)
+    ],
+    "Taller Mecanico": [
+        ("Nota del taller", 7)
+    ],
+    "Hospital": [
+        ("Nota del hospital 1", 8),
+        ("Informe del hospital 1", 8),
+        ("Informe del hospital 2", 5)
+    ],
+    "Laboratorio": [
+        ("Informe del laboratorio 1", 10)
+    ],
+    "Comisaría": [
+        ("Informe policial 1", 7)
+    ],
+    "Centro comercial": [
+        ("Nota del centro comercial 1", 5)
+    ],
+    "Escuela": [
+        ("Nota de la escuela 1", 8)
+    ],
+    "Supermercado": [
+        ("Nota del supermercado", 7)
+    ],
+    "Estación Bomberos": [
+        ("Nota de la estación de bomberos", 7)
+    ],
+    "Camping": [
+        ("Nota del camping", 7)
+    ],
+    "Torre Radio": [
+        ("Nota de la torre de radio", 10)
+    ],
+    "Desguace": [
+        ("Nota del desguace", 7)
+    ],
+    "Montaña": [
+        ("Nota de la montaña", 7)
+    ],
+    "Cueva Montaña": [
+        ("Nota de la cueva", 20)
+    ]
+
+
+}
 
 def saquear(jugador, objetos):
 
@@ -363,6 +424,44 @@ def saquear(jugador, objetos):
         encontrado = True
 
         encontrados += 1
+
+    # =====================================
+    # NOTAS DE HISTORIA
+    # =====================================
+
+    if lugar in NOTAS_SAQUEO:
+
+        for nombre_nota, probabilidad in NOTAS_SAQUEO[lugar]:
+
+            # Comprobar si ya se ha encontrado
+            if nombre_nota in jugador.notas_recogidas:
+                continue
+
+            # Comprobar que existe el objeto
+            if nombre_nota not in objetos:
+                continue
+
+            # Probabilidad de aparición
+            if random.randint(1, 100) <= probabilidad:
+
+                nota = deepcopy(
+                    objetos[nombre_nota]
+                )
+
+                # Añadir al inventario
+                jugador.inventario.append(nota)
+
+                # Registrar como recogida
+                jugador.notas_recogidas.add(
+                    nombre_nota
+                )
+
+                print(
+                    f"\n{GREEN}📜 ¡Has encontrado "
+                    f"{nombre_nota}!{RESET}"
+                )
+
+                encontrado = True
 
     # =========================
     # SIN BOTÍN
